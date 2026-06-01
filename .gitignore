@@ -1,0 +1,7 @@
+__pycache__/
+.venv/
+*.pyc
+.DS_Store
+confusion_matrix.png
+roc_curve.png
+Controls.docx

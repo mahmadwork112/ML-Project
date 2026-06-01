@@ -1,0 +1,87 @@
+# ISIF Gesture Configuration
+# Phase 1: Core Architecture & State Machine
+
+# -----------------------------------------------------------------------------
+# FSM & Timing Parameters (in seconds)
+# -----------------------------------------------------------------------------
+timing:
+  debounce_time: 0.15          # Minimum time between state transitions
+  hand_loss_timeout: 0.3       # Time before transitioning to IDLE when hand is lost
+  pinch_click_max_dur: 0.2     # Max duration for a pinch to be considered a 'click' (tap)
+  
+  # Temporal Gates (Hold durations)
+  hold_show_desktop: 1.0       # Thumbs Up hold time to show desktop
+  hold_toggle_tracking: 1.5    # Open Palm hold time to toggle tracking (STANDBY)
+
+# -----------------------------------------------------------------------------
+# Classification & Confidence Thresholds
+# -----------------------------------------------------------------------------
+thresholds:
+  confidence_tracking: 0.6     # Min confidence to enter TRACKING
+  confidence_cursor: 0.75      # Min confidence to enter CURSOR_MODE
+  confidence_scroll: 0.80      # Min confidence to enter SCROLL_MODE
+  confidence_lock: 0.85        # Min confidence to enter LOCKED
+  confidence_exit: 0.60        # Hysteresis: confidence to drop out of a stable state
+  
+  persistence_frames: 3        # Number of frames a gesture must be stable before accepting
+  
+  # Pinch geometry
+  pinch_activation_threshold: 0.18  # Distance threshold to start a pinch
+  pinch_release_threshold: 0.25     # Distance threshold to release a pinch
+  two_finger_pinch_thresh: 0.25     # Distance between middle/thumb vs palm size
+
+# -----------------------------------------------------------------------------
+# Interaction Tuning
+# -----------------------------------------------------------------------------
+interaction:
+  scroll_speed_multiplier: 15.0  # Sensitivity of analog scroll
+  scroll_deadzone: 0.05          # Deadzone for scroll (normalized displacement)
+  
+  # Global cooldowns
+  action_cooldown: 0.5           # Default cooldown for discrete actions (like volume)
+
+# -----------------------------------------------------------------------------
+# Motion & Cursor Physics
+# -----------------------------------------------------------------------------
+motion:
+  frame_reduction: 100              # Margin to define active camera tracking box (frameR)
+  absolute_smoothing: 7.0           # Simple exponential smoothing factor
+  camera_width: 640
+  camera_height: 480
+
+# -----------------------------------------------------------------------------
+# Action Mappings
+# -----------------------------------------------------------------------------
+mappings:
+  global:
+    "Thumbs Up": "show_desktop"       # Held for 1.0s
+    "Closed Fist": "cursor_lock"      # Freeze cursor
+    "Open Palm": "toggle_tracking"    # Held for 1.5s
+    "Swipe Up": "volume_up"
+    "Swipe Down": "volume_down"
+  
+  media:
+    "Thumbs Up": "volume_up"
+    "Open Palm": "volume_down"
+    "Pinch Tap": "play_pause"
+    "OK Sign": "play_pause"           # Alternate
+  
+  browser:
+    "Swipe Left": "browser_back"
+    "Swipe Right": "browser_forward"
+    "Thumbs Up": "show_desktop"       # Fallback to global
+    "Open Palm": "toggle_tracking"
+  
+  presentation:
+    "Swipe Left": "prev_slide"
+    "Swipe Right": "next_slide"
+    "Open Palm": "toggle_tracking"
+    "Thumbs Up": "show_desktop"
+
+# -----------------------------------------------------------------------------
+# Two-Hand Gesture Settings
+# -----------------------------------------------------------------------------
+two_hand:
+  dominant_hand: "Right"          # MediaPipe handedness label for dominant hand
+  zoom_sensitivity: 1.5           # Scale factor for zoom wheel events
+  precision_mode_divisor: 4.0     # Cursor speed divisor in precision mode

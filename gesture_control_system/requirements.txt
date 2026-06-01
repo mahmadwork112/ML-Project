@@ -1,0 +1,11 @@
+opencv-python
+mediapipe
+pyautogui
+numpy
+scikit-learn
+pygetwindow
+psutil
+PyQt6
+pycaw
+pyyaml
+pandas
